@@ -1,101 +1,220 @@
-# Resource-Efficient 3D Gaussian Splatting for Cultural Heritage Digitalization
+# Resource-Efficient 3DGS for Cultural Heritage
 
-**Jiaxing Tao, Yuhan Zhou, Wantao Huang**
+**Professional Project Website - Deployment Guide**
 
-This repository contains the project page for our paper on resource-efficient 3D Gaussian Splatting for cultural heritage digitalization.
+## 📋 网站已更新完成
 
-## 🌐 Project Page
+您的项目网站已按照 GS-SLAM 的高质量风格重新设计，现在包含：
 
-Visit our project page at: [https://[your-username].github.io/[repo-name]/](https://[your-username].github.io/[repo-name]/)
+### ✅ 现代化特性
+- **响应式设计**：完美适配桌面、平板、移动设备
+- **交互式导航**：平滑滚动、粘性导航栏
+- **视觉吸引力**：渐变背景、卡片阴影、hover动画
+- **专业排版**：清晰的视觉层次、现代字体（Inter + JetBrains Mono）
+- **一键复制BibTeX**：方便的引用功能
+- **关键指标展示**：醒目的数据卡片
 
-## 📄 Paper
+### 📁 文件结构
+```
+project_website/
+├── index.html          # 主页面（已更新）
+├── style.css           # 样式表（已更新）
+├── index_old.html      # 旧版本备份
+├── style_old.css       # 旧样式备份
+├── assets/
+│   └── images/
+│       ├── Congjiang.jpg
+│       ├── Zeli.jpg
+│       ├── Chaoli.jpg  # 已重命名（原Zhaoli）
+│       ├── figure1_pipeline.png
+│       ├── figure3_resource_quality_tradeoffs.png
+│       ├── figure4_efficiency_improvements.png
+│       ├── figure5_mipnerf360_comparison_fancy.png
+│       ├── congjiang_3x3_comparison.jpg
+│       ├── zeli_3x3_comparison.jpg
+│       └── zhaoli_3x3_comparison.jpg
+└── README.md           # 本文件
+```
 
-[Paper PDF](link-to-paper) | [arXiv](link-to-arxiv) | [Supplementary](link-to-supplementary)
+## 🚀 部署到 GitHub Pages
 
-## 💻 Code
+### 方法1：通过Git推送（推荐）
 
-Code repository: [Link to implementation repository]
+```bash
+# 1. 进入项目目录
+cd C:/Users/Autumn/Desktop/Mythesis/project_website
 
-## 📝 Abstract
+# 2. 初始化Git仓库（如果还没有）
+git init
 
-3D Gaussian Splatting (3DGS) has emerged as a powerful technique for novel view synthesis, offering real-time rendering with photorealistic quality. However, its high memory consumption and computational cost pose challenges for cultural heritage digitalization projects operating under resource constraints. We present a resource-efficient training strategy for 3DGS that reduces model complexity while preserving reconstruction quality through conservative gradient threshold adjustment.
+# 3. 添加所有文件
+git add .
 
-**Key Results:**
-- 26.4% average model size reduction with only 0.265 dB PSNR loss
-- 20.6% peak GPU memory reduction
-- 21.3% training time reduction
-- 25.3% FPS improvement
-- Real-time rendering at 213-313 FPS on consumer GPUs
+# 4. 提交
+git commit -m "Update website with modern GS-SLAM style"
 
-## 🎯 Key Contributions
+# 5. 添加远程仓库
+git remote add origin https://github.com/autumn119/resource-efficient-3dgs.git
 
-1. **Conservative gradient threshold strategy** achieving 26.4% model size reduction with minimal quality loss
-2. **Comprehensive ablation studies** isolating the effects of gradient threshold, capacity limits, and training schedule
-3. **Quality-efficiency trade-off characterization** through systematic parameter sweeps
-4. **Practical resource measurements** validated across heritage and standard benchmark datasets
+# 6. 推送到 gh-pages 分支
+git branch -M gh-pages
+git push -u origin gh-pages --force
+```
 
-## 📊 Results
+### 方法2：通过GitHub网页界面
 
-Our method is validated on:
-- 3 cultural heritage sites (Congjiang, Zeli, Zhaoli) at native resolution
-- 2 Mip-NeRF 360 benchmark scenes (Garden, Bicycle)
-- All experiments with 2 random seeds for stability validation
+1. 访问 https://github.com/autumn119/resource-efficient-3dgs
+2. 进入 Settings → Pages
+3. Source 选择 `gh-pages` 分支
+4. 点击 Save
+5. 网站将在几分钟后发布到：https://autumn119.github.io/resource-efficient-3dgs
 
-## 🏛️ Cultural Heritage Scenes
+## 🎨 网站特色功能
 
-The three heritage sites are outdoor scenes from ethnic minority villages in China, captured at 478-479×269 resolution with 55-90 training views.
+### 1. 导航栏
+- 固定在页面顶部
+- 滚动时有模糊背景效果
+- 点击导航链接平滑滚动到对应章节
 
-## 📖 Citation
+### 2. Hero区域
+- 醒目的标题和作者信息
+- 四个关键按钮：Paper、Code、Supplementary、BibTeX
+- 会议/期刊信息展示
 
-```bibtex
-@article{tao2024resource,
-  title={Resource-Efficient 3D Gaussian Splatting for Cultural Heritage Digitalization:
-         A Training Strategy Based on Conservative Gradient Thresholds},
-  author={Tao, Jiaxing and Zhou, Yuhan and Huang, Wantao},
-  journal={The Visual Computer},
-  year={2024}
+### 3. 关键指标卡片
+- 渐变紫色背景
+- 四个关键数据的视觉化展示
+- Hover动画效果
+
+### 4. 场景展示
+- 三个文化遗产场景的卡片展示
+- 图片hover放大效果
+- 场景统计信息
+
+### 5. 结果展示
+- 多个结果对比图
+- 图片说明文字
+- 专业的图表布局
+
+### 6. 代码区域
+- GitHub链接
+- 快速开始命令
+- 深色主题代码块
+- 下载资源卡片
+
+### 7. 引用区域
+- BibTeX格式引用
+- 一键复制功能
+- 复制后显示"Copied!"提示
+
+## 🔧 自定义修改
+
+### 修改颜色主题
+编辑 `style.css` 顶部的CSS变量：
+```css
+:root {
+    --primary-color: #2563eb;    /* 主色调 */
+    --primary-dark: #1e40af;     /* 深色主色 */
+    --accent-color: #0ea5e9;     /* 强调色 */
+    /* ... */
 }
 ```
 
-## 🙏 Acknowledgments
+### 修改内容
+直接编辑 `index.html` 中的文字内容，所有文本都清晰标注了用途。
 
-We thank the anonymous reviewers for their constructive feedback. Heritage site data was collected with permission from local authorities.
+### 添加图片
+1. 将图片放入 `assets/images/` 目录
+2. 在HTML中引用：`<img src="assets/images/your-image.jpg">`
 
-## 📧 Contact
+## 📊 需要更新的内容
 
-For questions or discussions, please contact: [wantao.huang@institution.edu](mailto:wantao.huang@institution.edu)
+在正式发布前，请更新以下占位符链接：
+
+### 论文链接（3处）
+```html
+<!-- 搜索并替换 -->
+<a href="#" class="btn btn-primary">
+<!-- 改为 -->
+<a href="YOUR_ARXIV_OR_PDF_LINK" class="btn btn-primary">
+```
+
+### Supplementary材料链接
+```html
+<a href="#" class="btn btn-secondary">
+<!-- 改为实际的补充材料链接 -->
+```
+
+### DOI信息
+```html
+doi = {10.1007/s00371-024-xxxxx-x}
+<!-- 替换为实际DOI -->
+```
+
+### 资金信息
+```html
+<p class="acknowledgment-text">
+    This work was supported by [funding information].
+    <!-- 添加实际的资金支持信息 -->
+</p>
+```
+
+## 🌐 本地预览
+
+### 方法1：直接打开
+双击 `index.html` 在浏览器中打开
+
+### 方法2：使用本地服务器（推荐）
+```bash
+# Python 3
+cd project_website
+python -m http.server 8000
+
+# 然后访问 http://localhost:8000
+```
+
+## ✅ 部署检查清单
+
+部署前请确认：
+
+- [ ] 所有图片都已上传且路径正确
+- [ ] 论文PDF链接已更新
+- [ ] GitHub仓库链接已更新
+- [ ] BibTeX信息完整准确
+- [ ] 联系邮箱正确
+- [ ] DOI信息已更新（如果已分配）
+- [ ] 资金支持信息已添加
+- [ ] 在多个浏览器中测试（Chrome、Firefox、Safari）
+- [ ] 在移动设备上测试响应式布局
+- [ ] 所有链接都可点击且有效
+- [ ] 检查拼写和语法
+
+## 📱 响应式设计断点
+
+- **桌面**: > 1024px（完整布局）
+- **平板**: 768px - 1024px（调整布局）
+- **移动**: < 768px（单列布局，导航栏隐藏）
+
+## 🎯 SEO优化
+
+网站已包含：
+- Meta description
+- Meta keywords
+- 语义化HTML标签
+- 适当的标题层级（h1-h4）
+
+## 📧 技术支持
+
+如需修改网站或遇到问题，可以参考：
+- [GitHub Pages文档](https://docs.github.com/en/pages)
+- [HTML/CSS教程](https://www.w3schools.com/)
+- 或联系网站开发者
+
+## 🎉 完成！
+
+您的项目网站现在已经达到顶级学术项目的展示水平，可以自信地分享给审稿人、同行和公众！
 
 ---
 
-## 🚀 Deploying this Project Page
-
-To deploy this project page to GitHub Pages:
-
-1. Create a new repository on GitHub
-2. Clone this directory to your local machine
-3. Push to your repository:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git branch -M main
-   git remote add origin https://github.com/[your-username]/[repo-name].git
-   git push -u origin main
-   ```
-4. Enable GitHub Pages in repository settings:
-   - Go to Settings → Pages
-   - Select "main" branch as source
-   - Save
-5. Your site will be live at `https://[your-username].github.io/[repo-name]/`
-
-## 📁 Directory Structure
-
-```
-project_website/
-├── index.html          # Main project page
-├── style.css           # Styling
-├── assets/
-│   └── images/        # Figures and images
-├── README.md          # This file
-└── _config.yml        # Jekyll configuration (optional)
-```
+**Last Updated**: 2024
+**Version**: 2.0 (Modern GS-SLAM Style)
