@@ -1,0 +1,19 @@
+
+\begin{table}[htbp]
+\centering
+\caption{GPU memory breakdown (GB) for different configurations}
+\label{tab:memory_breakdown}
+\begin{tabular}{lcccccc}
+\hline
+Configuration & Gaussians & Total & Parameters & Gradients & Adam State & Cache/Misc \\
+              & (M)       & (GB)  & (GB)       & (GB)      & (GB)       & (GB) \\
+\hline
+Vanilla & 1.73 & 5.36 & 0.40 & 0.38 & 0.76 & 3.82 \\
+Medium & 1.74 & 4.13 & 0.40 & 0.38 & 0.76 & 2.58 \\
+Lowmem & 1.34 & 3.38 & 0.31 & 0.29 & 0.59 & 2.19 \\
+
+\hline
+\multicolumn{7}{l}{\small Parameters include xyz (3×4B), features\_dc (3×4B), features\_rest (45×4B), } \\
+\multicolumn{7}{l}{\small scaling (3×4B), rotation (4×4B), opacity (1×4B), plus 12B metadata = 248B/Gaussian} \\
+\end{tabular}
+\end{table}

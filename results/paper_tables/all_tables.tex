@@ -1,0 +1,89 @@
+% All tables for paper
+% Generated automatically from real experimental data
+
+% table1_chaoli_main
+
+\begin{table}[htbp]
+\centering
+\caption{Performance comparison on Chaoli heritage site (478×269 resolution, 68 test views)}
+\label{tab:chaoli_results}
+\begin{tabular}{lcccccc}
+\hline
+Configuration & Gaussians & PSNR & SSIM & Memory & Train Time & Speed \\
+              & (M)       & (dB) &      & (GB)   & (min:sec)  & (it/s) \\
+\hline
+Vanilla (Baseline) & 1.73 & 30.82 & 0.9585 & 5.36 & 9:35 & N/A \\
+Medium (Ours) & 1.74 & 30.29 & 0.9544 & 4.13 & 10:36 & 47.3 \\
+Lowmem (Ours) & 1.34 & 30.08 & 0.9521 & 3.38 & 8:45 & 57.0 \\
+\hline
+\multicolumn{7}{l}{\small Memory: torch.cuda.max\_memory\_allocated() for Ours, nvidia-smi peak for Vanilla} \\
+\multicolumn{7}{l}{\small All configurations use standard Adam optimizer (FP32 state)} \\
+\end{tabular}
+\end{table}
+
+
+% table2_cross_scene
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-scene validation: Medium configuration adapts Gaussian count to scene complexity}
+\label{tab:cross_scene}
+\begin{tabular}{lcccccc}
+\hline
+Scene & Complexity & Gaussians & PSNR & SSIM & Train Time & Speed \\
+      &            & (M)       & (dB) &      & (min:sec)  & (it/s) \\
+\hline
+Congjiang & Low & 0.80 & 33.95 & 0.9674 & 6:23 & 78.2 \\
+Zeli & Medium & 1.21 & 30.17 & 0.9523 & 9:01 & 55.4 \\
+Chaoli & High & 1.74 & 30.29 & 0.9544 & 10:36 & 47.3 \\
+\hline
+\multicolumn{7}{l}{\small All scenes use identical configuration (grad\_threshold=0.00025, max\_gaussians=2M)} \\
+\multicolumn{7}{l}{\small Gaussian count adapts automatically without manual tuning} \\
+\end{tabular}
+\end{table}
+
+
+% table3_memory_breakdown
+
+\begin{table}[htbp]
+\centering
+\caption{GPU memory breakdown (GB) for different configurations}
+\label{tab:memory_breakdown}
+\begin{tabular}{lcccccc}
+\hline
+Configuration & Gaussians & Total & Parameters & Gradients & Adam State & Cache/Misc \\
+              & (M)       & (GB)  & (GB)       & (GB)      & (GB)       & (GB) \\
+\hline
+Vanilla & 1.73 & 5.36 & 0.40 & 0.38 & 0.76 & 3.82 \\
+Medium & 1.74 & 4.13 & 0.40 & 0.38 & 0.76 & 2.58 \\
+Lowmem & 1.34 & 3.38 & 0.31 & 0.29 & 0.59 & 2.19 \\
+
+\hline
+\multicolumn{7}{l}{\small Parameters include xyz (3×4B), features\_dc (3×4B), features\_rest (45×4B), } \\
+\multicolumn{7}{l}{\small scaling (3×4B), rotation (4×4B), opacity (1×4B), plus 12B metadata = 248B/Gaussian} \\
+\end{tabular}
+\end{table}
+
+
+% table4_ablation
+
+\begin{table}[htbp]
+\centering
+\caption{Ablation study: Effect of key design choices (Chaoli scene)}
+\label{tab:ablation}
+\begin{tabular}{lccc}
+\hline
+Configuration & Gaussians (M) & PSNR (dB) & Change \\
+\hline
+Vanilla baseline & 1.73 & 30.82 & --- \\
+\hline
++ prune\_after\_densify=false & 2.25 & 30.54 & -0.28 \\
++ grad\_threshold=0.00025 & 1.74 & 30.29 & -0.25 \\
++ grad\_threshold=0.0003 & 1.34 & 30.08 & -0.21 \\
+\hline
+\multicolumn{4}{l}{\small Historical data: prune\_after\_densify effect from memory notes} \\
+\multicolumn{4}{l}{\small grad\_threshold tested on 2026-11-26 with Medium/Lowmem configs} \\
+\end{tabular}
+\end{table}
+
+
