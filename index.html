@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Resource-Efficient 3D Gaussian Splatting for Cultural Heritage Digitalization">
+    <meta name="keywords" content="3D Gaussian Splatting, Cultural Heritage, Neural Rendering, Resource Efficiency">
+    <title>Resource-Efficient 3DGS for Heritage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">Resource-Efficient 3D Gaussian Splatting for Cultural Heritage Digitalization</h1>
+            <h2 class="subtitle">A Training Strategy Based on Conservative Gradient Thresholds</h2>
+
+            <div class="authors">
+                <span class="author">Jiaxing Tao<sup>1</sup></span>
+                <span class="author">Yuhan Zhou<sup>1</sup></span>
+                <span class="author">Wantao Huang<sup>1,✉</sup></span>
+            </div>
+
+            <div class="affiliations">
+                <span class="affiliation"><sup>1</sup>School of Computer Science, [Institution Name]</span>
+            </div>
+
+            <div class="links">
+                <a href="#" class="btn btn-primary">📄 Paper (PDF)</a>
+                <a href="#" class="btn btn-secondary">💻 Code (GitHub)</a>
+                <a href="#" class="btn btn-secondary">📊 Supplementary</a>
+            </div>
+        </header>
+
+        <!-- Teaser -->
+        <section class="teaser">
+            <img src="assets/images/figure1_pipeline.png" alt="Method Pipeline Overview" class="teaser-image">
+            <p class="caption">
+                <strong>Overview:</strong> Our resource-efficient training strategy for 3D Gaussian Splatting achieves 26.4% model size reduction
+                with only 0.265 dB PSNR loss through conservative gradient threshold adjustment (τ_grad = 0.00025 vs baseline 0.0002),
+                reducing peak GPU memory by 20.6% and training time by 21.3% while maintaining real-time rendering at 213-313 FPS.
+            </p>
+        </section>
+
+        <!-- Abstract -->
+        <section class="abstract">
+            <h2>Abstract</h2>
+            <p>
+                3D Gaussian Splatting (3DGS) has emerged as a powerful technique for novel view synthesis, offering real-time rendering
+                with photorealistic quality. However, its high memory consumption and computational cost pose challenges for cultural heritage
+                digitalization projects operating under resource constraints. We present a resource-efficient training strategy for 3DGS that
+                reduces model complexity while preserving reconstruction quality. Our approach adjusts the gradient threshold for adaptive
+                densification control from the baseline 0.0002 to conservative values (0.00025 or 0.0003), requiring stronger gradient signals
+                before triggering clone and split operations. Through comprehensive ablation studies on three heritage sites, we demonstrate that
+                this threshold adjustment is the primary mechanism driving complexity reduction, while explicit capacity limits remain inactive
+                in typical scenarios. Our method achieves a 26.4% average reduction in Gaussian primitives (Medium configuration) with 0.265 dB
+                average PSNR loss on three heritage scenes captured at native resolution. Validation on Mip-NeRF 360 benchmarks demonstrates
+                generalization to standard datasets, with our method achieving 23-56% model size reduction while surprisingly improving PSNR by
+                0.29-0.38 dB, suggesting the conservative threshold filters out over-fitting Gaussians. Experiments show 20.6% reduction in peak
+                GPU memory consumption and 21.3% reduction in training time compared to baseline 3DGS, while achieving real-time rendering at
+                213-313 FPS on consumer GPUs.
+            </p>
+        </section>
+
+        <!-- Video (placeholder) -->
+        <section class="video-section">
+            <h2>Video</h2>
+            <div class="video-container">
+                <div class="video-placeholder">
+                    <p>Video coming soon</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Heritage Scenes -->
+        <section class="results">
+            <h2>Cultural Heritage Scenes</h2>
+            <p>
+                We validate our method on three outdoor heritage sites from ethnic minority villages in China,
+                captured at native resolution (478-479×269 pixels) with 55-90 training views.
+            </p>
+            <div class="scene-grid">
+                <div class="scene-item">
+                    <img src="assets/images/Congjiang.jpg" alt="Congjiang Scene">
+                    <p class="scene-name">Congjiang (从江)</p>
+                </div>
+                <div class="scene-item">
+                    <img src="assets/images/Zeli.jpg" alt="Zeli Scene">
+                    <p class="scene-name">Zeli (则里)</p>
+                </div>
+                <div class="scene-item">
+                    <img src="assets/images/Zhaoli.jpg" alt="Zhaoli Scene">
+                    <p class="scene-name">Zhaoli (朝利)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results -->
+        <section class="results">
+            <h2>Results</h2>
+
+            <h3>Efficiency Improvements</h3>
+            <img src="assets/images/figure4_efficiency_improvements.png" alt="Efficiency Improvements" class="result-image">
+            <p class="caption">
+                <strong>Figure:</strong> Medium configuration achieves 26.4% average Gaussian count reduction, 20.6% peak memory reduction,
+                21.3% training time reduction, and 25.3% FPS improvement across three heritage scenes (seed 42).
+            </p>
+
+            <h3>Quality-Efficiency Tradeoffs</h3>
+            <img src="assets/images/figure3_resource_quality_tradeoffs.png" alt="Resource-Quality Tradeoffs" class="result-image">
+            <p class="caption">
+                <strong>Figure:</strong> Our method explores the tradeoff space between model complexity and reconstruction quality,
+                demonstrating that conservative gradient thresholds achieve substantial resource savings with minimal quality degradation.
+            </p>
+
+            <h3>Visual Comparisons</h3>
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <img src="assets/images/congjiang_3x3_comparison.jpg" alt="Congjiang Comparison">
+                    <p class="scene-name">Congjiang: Vanilla vs Medium vs Lowmem</p>
+                </div>
+                <div class="comparison-item">
+                    <img src="assets/images/zeli_3x3_comparison.jpg" alt="Zeli Comparison">
+                    <p class="scene-name">Zeli: Vanilla vs Medium vs Lowmem</p>
+                </div>
+                <div class="comparison-item">
+                    <img src="assets/images/zhaoli_3x3_comparison.jpg" alt="Zhaoli Comparison">
+                    <p class="scene-name">Zhaoli: Vanilla vs Medium vs Lowmem</p>
+                </div>
+            </div>
+
+            <h3>Mip-NeRF 360 Validation</h3>
+            <img src="assets/images/compact_config_comparison.jpg" alt="Mip-NeRF 360 Results" class="result-image">
+            <p class="caption">
+                <strong>Figure:</strong> Our Medium configuration generalizes to standard benchmarks, achieving 23-56% model size reduction
+                while improving PSNR by 0.29-0.38 dB on Mip-NeRF 360 Garden and Bicycle scenes, suggesting the conservative threshold
+                filters out over-fitting Gaussians.
+            </p>
+        </section>
+
+        <!-- Citation -->
+        <section class="citation">
+            <h2>Citation</h2>
+            <div class="bibtex">
+                <pre><code>@article{tao2024resource,
+  title={Resource-Efficient 3D Gaussian Splatting for Cultural Heritage Digitalization:
+         A Training Strategy Based on Conservative Gradient Thresholds},
+  author={Tao, Jiaxing and Zhou, Yuhan and Huang, Wantao},
+  journal={The Visual Computer},
+  year={2024}
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- Acknowledgments -->
+        <section class="acknowledgments">
+            <h2>Acknowledgments</h2>
+            <p>
+                We thank the anonymous reviewers for their constructive feedback. This work was supported by [funding information].
+                Heritage site data was collected with permission from local authorities.
+            </p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Jiaxing Tao, Yuhan Zhou, Wantao Huang. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
