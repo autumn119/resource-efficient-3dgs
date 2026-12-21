@@ -1,0 +1,1 @@
+# resource-efficient-3dgs
