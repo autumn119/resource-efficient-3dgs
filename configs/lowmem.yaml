@@ -1,0 +1,44 @@
+# Lowmem Configuration (Aggressive - Maximum Resource Savings)
+# For resource-constrained environments: 47.1% model size reduction
+# Key change: grad_threshold 0.0002 → 0.0003 (+50%)
+
+scene_name: your_scene_name
+data_path: /path/to/your/scene/sparse/0  # COLMAP sparse reconstruction
+output_path: output  # Output directory for checkpoints and results
+
+render:
+  resolution: 800  # Training resolution (adjust to your scene)
+
+optimization:
+  iterations: 30000  # Total training iterations
+  scale_position_lr_by_extent: true  # Scale learning rate by scene extent
+  optimizer_type: sparse_adam  # FP16 sparse Adam optimizer (memory efficient)
+
+densification:
+  interval: 100  # Densification every 100 iterations
+  start_iter: 500  # Start densification at iteration 500
+  end_iter: 15000  # End densification at iteration 15000
+  grad_threshold: 0.0003  # ★★ Aggressive gradient threshold (key parameter)
+  max_gaussians: 1500000  # ★★ Strict capacity limit: 1.5 million Gaussians
+  densifier_type: vanilla  # Use vanilla densification strategy
+
+opacity_reset:
+  interval: 3000  # Reset opacity every 3000 iterations
+  value: 0.01  # Reset opacity to this value
+  zero_momentum_on_reset: true  # Zero Adam momentum on reset
+  stop_reset_after_densify: true  # Stop reset after densification ends
+
+sdf:
+  enabled: false  # SDF-based initialization (disabled for standard scenes)
+
+enable_initial_augment: false  # Data augmentation (disabled)
+
+# Expected Results (vs Vanilla):
+# - Model Size: -47.1% (2.337M → 1.237M Gaussians)
+# - Peak Memory: -34.1% (4.90 GB → 3.23 GB)
+# - Training Time: -28.5% (13.0 → 9.3 minutes)
+# - PSNR: -0.998 dB (acceptable quality loss)
+# - FPS: +32.1% (237 → 313 FPS)
+
+# Warning: This configuration prioritizes resource efficiency over quality.
+# Use Medium config if quality is more important than extreme memory savings.
