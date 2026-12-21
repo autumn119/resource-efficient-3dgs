@@ -1,0 +1,24 @@
+scene_name: ql_lowmem_478_final
+data_path: /root/autodl-tmp/data/朝利/2dgs/sparse/0
+output_path: paper_results/ql_lowmem_final
+render:
+  resolution: 478
+optimization:
+  iterations: 30000
+  scale_position_lr_by_extent: true
+  optimizer_type: default
+densification:
+  interval: 100
+  start_iter: 500
+  end_iter: 15000
+  grad_threshold: 0.0003
+  max_gaussians: 1500000
+  densifier_type: vanilla
+opacity_reset:
+  interval: 3000
+  value: 0.01
+  zero_momentum_on_reset: true
+  stop_reset_after_densify: true
+sdf:
+  enabled: false
+enable_initial_augment: false

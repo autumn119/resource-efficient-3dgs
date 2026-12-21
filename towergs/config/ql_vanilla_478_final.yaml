@@ -1,0 +1,39 @@
+scene_name: ql_vanilla_478_final
+data_path: /root/autodl-tmp/data/朝利/2dgs/sparse/0
+enable_initial_augment: false
+vanilla_init: true
+optimization:
+  iterations: 30000
+  scale_position_lr_by_extent: true
+  lambda_dc_reg: 0.0
+densification:
+  densifier_type: vanilla
+  start_iter: 500
+  end_iter: 14999
+  interval: 100
+  grad_threshold: 0.0002
+  max_gaussians: 5000000
+  depth_ref: 12.0
+  beta: 0.15
+  coverage_densify: false
+  split_screen_size: 0.011
+pruning:
+  interval: 100
+  opacity_near: 0.005
+  opacity_far: 0.005
+  max_scale_ratio: 0.11
+  screen_radius_threshold: 150
+  screen_opacity_threshold: 1.1
+opacity_reset:
+  interval: 3000
+  value: 0.01
+  clamp_only: true
+  zero_momentum_on_reset: true
+  stop_reset_after_densify: true
+sdf:
+  enabled: false
+render:
+  resolution: 478
+logging:
+  checkpoint_interval: 100000
+output_path: paper_results/ql_vanilla_final
