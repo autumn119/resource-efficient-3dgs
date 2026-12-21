@@ -1,0 +1,39 @@
+# PyTorch and CUDA
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Core dependencies
+numpy>=1.23.0
+Pillow>=9.3.0
+tqdm>=4.65.0
+
+# 3D Gaussian Splatting dependencies
+# Install these from source or pre-built wheels
+# diff-gaussian-rasterization @ git+https://github.com/graphdeco-inria/diff-gaussian-rasterization.git
+# simple-knn @ git+https://github.com/camenduru/simple-knn.git
+
+# File I/O
+plyfile>=0.8.1
+opencv-python>=4.7.0
+
+# Metrics and evaluation
+lpips>=0.1.4
+scikit-image>=0.20.0
+
+# COLMAP data loading
+imageio>=2.25.0
+
+# Utilities
+pyyaml>=6.0
+scipy>=1.10.0
+matplotlib>=3.7.0
+
+# Optional: For visualization
+tensorboard>=2.12.0
+
+# Note:
+# 1. Install PyTorch with CUDA 11.8+:
+#    conda install pytorch torchvision pytorch-cuda=11.8 -c pytorch -c nvidia
+#
+# 2. Install diff-gaussian-rasterization and simple-knn:
+#    See docs/INSTALL.md for detailed instructions
