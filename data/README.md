@@ -37,7 +37,7 @@ Three outdoor heritage sites from ethnic minority villages in China:
 
 The heritage scenes dataset is available for academic research purposes. To request access:
 
-- Contact: wantao.huang@kaili.edu.cn
+- Contact: 1793690143@qq.com
 - Include: Your name, institution, and research purpose
 - Dataset size: ~2GB compressed, ~8GB extracted
 
