@@ -33,19 +33,13 @@ Three outdoor heritage sites from ethnic minority villages in China:
 
 ### Download Links
 
-**Option 1: Direct Download**
-```bash
-# Coming soon - Contact authors for access
-# Email: wantao.huang@whu.edu.cn
-```
+**Academic Dataset Request**
 
-**Option 2: Academic Request**
-Submit dataset request with:
-- Your name and institution
-- Research purpose
-- Agreement to terms of use
+The heritage scenes dataset is available for academic research purposes. To request access:
 
-**Dataset size:** ~2GB compressed, ~8GB extracted
+- Contact: wantao.huang@kaili.edu.cn
+- Include: Your name, institution, and research purpose
+- Dataset size: ~2GB compressed, ~8GB extracted
 
 ### Expected Directory Structure
 
@@ -69,57 +63,43 @@ data/
 
 ### Verification
 
-Verify dataset integrity:
+Verify COLMAP reconstruction quality:
 ```bash
-python scripts/verify_dataset.py --data_path data/congjiang
+# View reconstruction in COLMAP GUI
+colmap gui \
+    --database_path /path/to/database.db \
+    --image_path /path/to/images \
+    --import_path /path/to/sparse/0
 ```
 
-Expected output:
-```
-✓ COLMAP reconstruction found
-✓ 90 images total
-✓ 35 training views
-✓ 55 test views
-✓ Resolution: 479×269
-✓ Dataset ready for training
-```
+Expected metrics:
+- ✓ COLMAP reconstruction found
+- ✓ Training and test views properly split
+- ✓ Sparse point cloud with sufficient density
+- ✓ Dataset ready for training
 
 ## Mip-NeRF 360 Dataset
 
-### Download Script
+### Download
 
-```bash
-# Download Garden and Bicycle scenes
-bash data/download_mipnerf360.sh
-```
+**Official Source:** [Mip-NeRF 360 Dataset](https://jonbarron.info/mipnerf360/)
 
-This script downloads:
-- Garden scene (800×800, ~500MB)
-- Bicycle scene (800×800, ~400MB)
-
-### Manual Download
-
-**Source:** [Mip-NeRF 360 Official Dataset](https://jonbarron.info/mipnerf360/)
-
-**Direct links:**
-- Garden: `http://storage.googleapis.com/gresearch/refraw360/garden.zip`
-- Bicycle: `http://storage.googleapis.com/gresearch/refraw360/bicycle.zip`
+**Manual Download:**
 
 ```bash
 mkdir -p data/mipnerf360
 cd data/mipnerf360
 
-# Download
+# Download Garden and Bicycle scenes
 wget http://storage.googleapis.com/gresearch/refraw360/garden.zip
 wget http://storage.googleapis.com/gresearch/refraw360/bicycle.zip
 
 # Extract
 unzip garden.zip
 unzip bicycle.zip
-
-# Run COLMAP (if not included)
-# See "Creating COLMAP Reconstruction" below
 ```
+
+The downloaded scenes should already include COLMAP reconstructions. If not, follow the COLMAP reconstruction steps below.
 
 ## Preparing Your Own Dataset
 
@@ -338,15 +318,7 @@ image016.jpg
 
 ### From Other Formats
 
-If you have data in other formats (NeRF transforms.json, etc.):
-
-**Convert NeRF to COLMAP:**
-```python
-# Coming soon - conversion script
-python scripts/convert_nerf_to_colmap.py \
-    --nerf_path /path/to/transforms.json \
-    --output_path /path/to/colmap_format
-```
+If you have data in other formats (NeRF transforms.json, etc.), you'll need to convert them to COLMAP format manually or use existing community tools.
 
 **Convert from video:**
 ```bash
@@ -411,6 +383,6 @@ If you use Mip-NeRF 360:
 ## Support
 
 For dataset issues:
-- **Heritage scenes:** Contact wantao.huang@whu.edu.cn
+- **Heritage scenes:** Contact wantao.huang@kaili.edu.cn
 - **COLMAP problems:** See [COLMAP docs](https://colmap.github.io/)
 - **General issues:** [GitHub Issues](https://github.com/autumn119/resource-efficient-3dgs/issues)
