@@ -91,7 +91,7 @@ def plot_scene_comparison(data, output_dir):
     configs = [
         ('cj_vanilla_s42', 'Congjiang (479×269)', 'blue'),
         ('zl_vanilla_s42', 'Zeli (479×269)', 'green'),
-        ('ql_vanilla_s42', 'Zhaoli (478×269)', 'red'),
+        ('ql_vanilla_s42', 'Chaoli (478×269)', 'red'),
     ]
 
     for exp_name, label, color in configs:
@@ -134,7 +134,7 @@ def plot_prune_ablation(data, output_dir):
                label='Densify end (25k)')
     ax.set_xlabel('Iteration', fontsize=12)
     ax.set_ylabel('Number of Gaussians', fontsize=12)
-    ax.set_title('Effect of Post-Densify Pruning (Zhaoli)', fontsize=14)
+    ax.set_title('Effect of Post-Densify Pruning (Chaoli)', fontsize=14)
     ax.legend(fontsize=10)
     ax.grid(True, alpha=0.3)
 
