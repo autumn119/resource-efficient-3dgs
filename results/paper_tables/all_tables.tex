@@ -5,14 +5,14 @@
 
 \begin{table}[htbp]
 \centering
-\caption{Performance comparison on Chaoli heritage site (478×269 resolution, 68 test views)}
+\caption{Performance comparison on Chaoli heritage site (478×269 resolution, 54 test views)}
 \label{tab:chaoli_results}
 \begin{tabular}{lcccccc}
 \hline
 Configuration & Gaussians & PSNR & SSIM & Memory & Train Time & Speed \\
               & (M)       & (dB) &      & (GB)   & (min:sec)  & (it/s) \\
 \hline
-Vanilla (Baseline) & 1.73 & 30.82 & 0.9585 & 5.36 & 9:35 & N/A \\
+Vanilla (Baseline) & 2.337 & 30.82 & 0.9585 & 5.36 & 9:35 & N/A \\
 Medium (Ours) & 1.74 & 30.29 & 0.9544 & 4.13 & 10:36 & 47.3 \\
 Lowmem (Ours) & 1.34 & 30.08 & 0.9521 & 3.38 & 8:45 & 57.0 \\
 \hline
@@ -54,7 +54,7 @@ Chaoli & High & 1.74 & 30.29 & 0.9544 & 10:36 & 47.3 \\
 Configuration & Gaussians & Total & Parameters & Gradients & Adam State & Cache/Misc \\
               & (M)       & (GB)  & (GB)       & (GB)      & (GB)       & (GB) \\
 \hline
-Vanilla & 1.73 & 5.36 & 0.40 & 0.38 & 0.76 & 3.82 \\
+Vanilla & 2.337 & 5.36 & 0.40 & 0.38 & 0.76 & 3.82 \\
 Medium & 1.74 & 4.13 & 0.40 & 0.38 & 0.76 & 2.58 \\
 Lowmem & 1.34 & 3.38 & 0.31 & 0.29 & 0.59 & 2.19 \\
 
@@ -75,7 +75,7 @@ Lowmem & 1.34 & 3.38 & 0.31 & 0.29 & 0.59 & 2.19 \\
 \hline
 Configuration & Gaussians (M) & PSNR (dB) & Change \\
 \hline
-Vanilla baseline & 1.73 & 30.82 & --- \\
+Vanilla baseline & 2.337 & 30.82 & --- \\
 \hline
 + prune\_after\_densify=false & 2.25 & 30.54 & -0.28 \\
 + grad\_threshold=0.00025 & 1.74 & 30.29 & -0.25 \\
