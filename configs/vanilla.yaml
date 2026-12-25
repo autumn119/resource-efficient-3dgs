@@ -1,0 +1,34 @@
+# Vanilla Configuration (Baseline - Official 3DGS Parameters)
+# This configuration replicates the official 3D Gaussian Splatting baseline
+
+scene_name: your_scene_name
+data_path: /path/to/your/scene/sparse/0  # COLMAP sparse reconstruction
+output_path: output  # Output directory for checkpoints and results
+
+render:
+  resolution: 800  # Training resolution (adjust to your scene)
+
+optimization:
+  iterations: 30000  # Total training iterations
+  scale_position_lr_by_extent: true  # Scale learning rate by scene extent
+  optimizer_type: default  # Standard Adam optimizer
+
+densification:
+  interval: 100  # Densification every 100 iterations
+  start_iter: 500  # Start densification at iteration 500
+  end_iter: 15000  # End densification at iteration 15000
+  grad_threshold: 0.0002  # Gradient threshold for clone/split (baseline)
+  max_gaussians: 5000000  # Maximum Gaussian count (effectively unlimited)
+  densifier_type: vanilla  # Use vanilla densification strategy
+
+opacity_reset:
+  interval: 3000  # Reset opacity every 3000 iterations
+  value: 0.01  # Reset opacity to this value
+  zero_momentum_on_reset: true  # Zero Adam momentum on reset
+  stop_reset_after_densify: true  # Stop reset after densification ends
+
+sdf:
+  enabled: false  # SDF-based initialization (disabled for standard scenes)
+
+enable_initial_augment: false  # Data augmentation (disabled)
+vanilla_init: true  # Use vanilla initialization strategy
