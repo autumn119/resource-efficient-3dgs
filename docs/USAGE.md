@@ -195,36 +195,24 @@ for config in vanilla medium lowmem; do
         --json output/my_scene_${config}/eval.json
 done
 
-# Compare results
-python scripts/compare_results.py \
-    output/my_scene_vanilla/eval.json \
-    output/my_scene_medium/eval.json \
-    output/my_scene_lowmem/eval.json
+# Compare results manually or use scripts/run_experiments.py
+cat output/my_scene_*/eval.json | grep -E '"psnr"|"n_gaussians"'
 ```
 
 ## Rendering
 
-### Render Test Views
+Rendering is integrated into the evaluation script. Use `scripts/eval.py` with `--save_dir` to save rendered images:
 
 ```bash
-python scripts/render.py \
-    --model_path output/my_scene_medium/checkpoint_30000.pth \
-    --source_path /data/my_scene \
+python scripts/eval.py \
+    output/my_scene_medium/checkpoint_30000.pth \
+    /data/my_scene/sparse/0 \
     --resolution 800 \
-    --output renders/my_scene_medium
+    --json output/my_scene_medium/eval.json \
+    --save_dir renders/my_scene_medium
 ```
 
-This renders all test views and saves as images.
-
-### Render Specific Views
-
-```bash
-python scripts/render.py \
-    --model_path output/my_scene_medium/checkpoint_30000.pth \
-    --source_path /data/my_scene \
-    --views 0 5 10 15  # Specific view indices
-    --output renders/selected_views
-```
+This evaluates the model and saves all rendered test views as images in the specified directory.
 
 ## Data Preparation
 
@@ -462,7 +450,7 @@ opacity_reset:
 ### Export PLY for Visualization
 
 ```bash
-python towergs/export_ply.py \
+python -m towergs.export_ply \
     --checkpoint output/my_scene/checkpoint_30000.pth \
     --output my_scene.ply
 ```

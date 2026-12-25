@@ -130,10 +130,7 @@ Validate generalization on Mip-NeRF 360 benchmark:
 - **Garden** scene (800×800 resolution)
 - **Bicycle** scene (800×800 resolution)
 
-**Download:**
-```bash
-bash data/download_mipnerf360.sh
-```
+**Download:** See [data/README.md](../data/README.md#mip-nerf-360-dataset) for download instructions.
 
 ### Experiment 2: Mip-NeRF 360 Comparison
 
