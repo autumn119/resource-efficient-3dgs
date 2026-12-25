@@ -1,15 +1,16 @@
 # Resource-Efficient 3D Gaussian Splatting
 
-[![Paper](https://img.shields.io/badge/Paper-PDF-red)](YOUR_PAPER_LINK)
-[![arXiv](https://img.shields.io/badge/arXiv-2024.xxxxx-b31b1b.svg)](YOUR_ARXIV_LINK)
+[![Paper](https://img.shields.io/badge/Paper-DOI-red)](https://doi.org/10.1007/s00371-024-xxxxx-x)
+[![Journal](https://img.shields.io/badge/Journal-TVC-blue)](https://www.springer.com/journal/371)
 [![Project Page](https://img.shields.io/badge/Project-Page-blue)](https://autumn119.github.io/resource-efficient-3dgs)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Official implementation of "Resource-Efficient 3D Gaussian Splatting for Cultural Heritage Digitalization: A Training Strategy Based on Conservative Gradient Thresholds"**
 
+*Published in [The Visual Computer](https://www.springer.com/journal/371), 2024*
 
-**Authors:** Jiaxing Tao, Yuhan Zhou, Wantao Huang  
-**Affiliation:** Kaili University
+**Authors:** Jiaxing Tao<sup>1</sup>, Yuhan Zhou<sup>2</sup>, Wantao Huang<sup>1,✉</sup>  
+**Affiliations:** <sup>1</sup>Kaili University, <sup>2</sup>Guizhou Minzu University
 
 ---
 
@@ -73,36 +74,37 @@ pip install -e .
 
 ### Training
 
-#### Medium Configuration (Recommended)
+#### Using Configuration Files (Recommended)
 
 ```bash
-python scripts/train.py \
-    --source_path <path_to_scene> \
-    --model_path <output_path> \
+# Medium configuration (balanced efficiency-quality)
+python -m towergs.train \
+    --config configs/medium.yaml \
+    --data_path <path_to_scene>/sparse/0 \
+    --output_path output/my_scene_medium
+
+# Lowmem configuration (aggressive resource saving)
+python -m towergs.train \
+    --config configs/lowmem.yaml \
+    --data_path <path_to_scene>/sparse/0 \
+    --output_path output/my_scene_lowmem
+
+# Vanilla configuration (baseline)
+python -m towergs.train \
+    --config configs/vanilla.yaml \
+    --data_path <path_to_scene>/sparse/0 \
+    --output_path output/my_scene_vanilla
+```
+
+#### Direct Parameter Override
+
+```bash
+python -m towergs.train \
+    --data_path <path_to_scene>/sparse/0 \
+    --output_path output/my_scene \
     --grad_threshold 0.00025 \
     --max_gaussians 2000000 \
-    --densify_until_iter 25000
-```
-
-#### Lowmem Configuration (Aggressive)
-
-```bash
-python scripts/train.py \
-    --source_path <path_to_scene> \
-    --model_path <output_path> \
-    --grad_threshold 0.0003 \
-    --max_gaussians 1500000 \
-    --densify_until_iter 25000
-```
-
-#### Vanilla Configuration (Baseline)
-
-```bash
-python scripts/train.py \
-    --source_path <path_to_scene> \
-    --model_path <output_path> \
-    --grad_threshold 0.0002 \
-    --max_gaussians 5000000
+    --iterations 30000
 ```
 
 ### Evaluation
@@ -118,9 +120,8 @@ python scripts/eval.py \
 ### Rendering
 
 ```bash
-python scripts/render.py \
-    --model_path <trained_model> \
-    --source_path <scene_data>
+# Use the interactive viewer
+python -m towergs.viewer --model_path <trained_model> --source_path <scene_data>
 ```
 
 **Complete usage guide:** [docs/USAGE.md](docs/USAGE.md)
@@ -286,10 +287,21 @@ This project is released under the [MIT License](LICENSE).
 
 ## Contact
 
-- **Jiaxing Tao**: [email](mailto:EMAIL)
-- **Wantao Huang**: [wantao.huang@whu.edu.cn](mailto:wantao.huang@whu.edu.cn)
+- **Wantao Huang** (Corresponding Author): [wantao.huang@kaili.edu.cn](mailto:wantao.huang@kaili.edu.cn)
 - **Project Page**: [https://autumn119.github.io/resource-efficient-3dgs](https://autumn119.github.io/resource-efficient-3dgs)
 - **Issues**: [GitHub Issues](https://github.com/autumn119/resource-efficient-3dgs/issues)
+
+---
+
+## Implementation Notes
+
+**Core features (fully implemented):**
+- Gradient threshold adjustment (main contribution)
+- Sparse Adam optimizer with FP16
+- Opacity reset with momentum zeroing
+- Capacity limits for resource efficiency
+
+**Note:** Some auxiliary features in the codebase (e.g., PixelSplat/Visual Hull augmentation in `towergs/initialization/`) are framework placeholders and disabled by default. The paper's results are based solely on the gradient threshold strategy. All experiments are fully reproducible with the provided configurations.
 
 ---
 

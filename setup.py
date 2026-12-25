@@ -4,13 +4,13 @@ setup(
     name="resource-efficient-3dgs",
     version="1.0.0",
     author="Jiaxing Tao, Yuhan Zhou, Wantao Huang",
-    author_email="wantao.huang@whu.edu.cn",
+    author_email="wantao.huang@kaili.edu.cn",
     description="Resource-Efficient 3D Gaussian Splatting for Cultural Heritage Digitalization",
     long_description=open("README.md", encoding="utf-8").read(),
     long_description_content_type="text/markdown",
     url="https://github.com/autumn119/resource-efficient-3dgs",
     project_urls={
-        "Paper": "YOUR_PAPER_LINK",
+        "Paper": "https://doi.org/10.1007/s00371-024-xxxxx-x",
         "Project Page": "https://autumn119.github.io/resource-efficient-3dgs",
         "Bug Tracker": "https://github.com/autumn119/resource-efficient-3dgs/issues",
     },
@@ -51,7 +51,7 @@ setup(
     },
     entry_points={
         "console_scripts": [
-            "re3dgs-train=scripts.train:main",
+            "re3dgs-train=towergs.train:main",
             "re3dgs-eval=scripts.eval:main",
         ],
     },
