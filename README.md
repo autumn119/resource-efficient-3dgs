@@ -7,7 +7,7 @@
 
 **Official implementation of "Resource-Efficient 3D Gaussian Splatting for Cultural Heritage Digitalization: A Training Strategy Based on Conservative Gradient Thresholds"**
 
-*Published in [The Visual Computer](https://www.springer.com/journal/371), 2024*
+*Published in [The Visual Computer](https://www.springer.com/journal/371), 2027*
 
 **Authors:** Jiaxing Tao<sup>1</sup>, Yuhan Zhou<sup>2</sup>, Wantao Huang<sup>1,✉</sup>  
 **Affiliations:** <sup>1</sup>Kaili University, <sup>2</sup>Guizhou Minzu University
